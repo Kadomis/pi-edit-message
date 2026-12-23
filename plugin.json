@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "syzygy.edit-message",
+	"version": "0.1.0",
+	"title": "Edit Message",
+	"description": "Edit any message in a session: roll the conversation and workspace files back to that checkpoint, then send the edited message to continue."
+}

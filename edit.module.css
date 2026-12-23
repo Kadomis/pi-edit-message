@@ -1,0 +1,143 @@
+/* Action row under a user message block: the day and time, then Copy and Edit. The row appears while the message
+   block is hovered or focused (and stays visible on touch devices). */
+.bar {
+	display: flex;
+	align-items: center;
+	color: var(--semantic-color-icon-secondary);
+	opacity: var(--semantic-number-opacity-message-pending);
+	transition: opacity var(--semantic-transition-fade-content-duration)
+		var(--semantic-transition-fade-content-timing-function);
+}
+
+.bar:is(:hover, :focus-within, :active) {
+	opacity: 1;
+}
+
+/* The block's footer row below the bubble (ChatGPT style): right-aligned, the day and time first, then the actions. */
+.bar[data-kind="user"] {
+	grid-area: footer;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-small, 8px);
+	box-sizing: border-box;
+	inline-size: 100%;
+	padding-inline: 0;
+	margin-block-start: var(--semantic-dimension-space-gap-x-small);
+}
+
+.time {
+	display: inline-flex;
+	align-items: center;
+	block-size: 32px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	line-height: var(--semantic-typography-ui-tertiary-line-height, 16px);
+	white-space: nowrap;
+	opacity: 0;
+	transition: opacity var(--semantic-transition-fade-content-duration, 140ms)
+		var(--semantic-transition-fade-content-timing-function, ease);
+}
+
+.actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0;
+	opacity: 0;
+	transition: opacity var(--semantic-transition-fade-content-duration, 140ms)
+		var(--semantic-transition-fade-content-timing-function, ease);
+}
+
+[data-transcript-user]:hover .actions,
+[data-transcript-user]:hover .time,
+[data-transcript-user]:focus-within .actions,
+[data-transcript-user]:focus-within .time,
+.bar[data-kind="user"]:hover .actions,
+.bar[data-kind="user"]:hover .time {
+	opacity: 1;
+}
+
+@media (pointer: coarse) {
+	.actions,
+	.time {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.actions,
+	.time {
+		transition: none;
+	}
+}
+
+/* Generous 32px hit areas with 22px glyphs: easy to see and click. */
+.bar[data-kind="user"] > .actions > * {
+	min-inline-size: 32px;
+	min-block-size: 32px;
+}
+
+.bar[data-kind="user"] svg {
+	inline-size: 22px;
+	block-size: 22px;
+}
+
+/* Inline editor replacing a user message bubble: a composer-like text box with Cancel and Edit buttons. */
+.editor {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	inline-size: 100%;
+}
+
+.editorInput {
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: 4.5rem;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--semantic-color-background-fill-secondary);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	line-height: 1.45;
+	overflow-y: hidden;
+	resize: none;
+}
+
+.editorInput:focus-visible {
+	outline: none;
+}
+
+.editorInput:disabled {
+	opacity: 0.7;
+}
+
+.editorError {
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: color-mix(in oklab, var(--semantic-color-text-negative) 10%, transparent);
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.editorButtons {
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.editorButtons > button {
+	min-inline-size: 5rem;
+}
+
+.editorNote {
+	flex: 1;
+	align-self: flex-start;
+	margin: 0;
+	padding-inline-start: 16px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	line-height: 1.4;
+}
