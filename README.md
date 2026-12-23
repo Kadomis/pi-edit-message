@@ -3,6 +3,19 @@
 Edit a message in a Pi Roam session and continue the conversation from there — like ChatGPT's **Edit message** — with
 workspace file checkpoints so the files match the point you go back to.
 
+## Install
+
+In Pi Roam, open **Plugins** (settings) and add this plugin from its GitHub source:
+
+```
+git:github.com/Kadomis/pi-edit-message
+```
+
+Then make sure **Edit Message** is switched on. If you have cloned the repository locally, you can install the folder
+instead (for example `~/Documents/Pi/edit-message`).
+
+Requires Pi Roam 1.10 or newer.
+
 ## What it does
 
 Every message you sent gets a small row under its bubble when you hover it: the day and time, a **Copy message**
